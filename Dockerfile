@@ -22,6 +22,9 @@ WORKDIR /root/
 # Copy only the compiled binary from the previous stage
 COPY --from=builder /app/server .
 
+# >>> ADD THIS LINE BELOW <<<
+COPY index.html .
+
 # Expose port 8080
 EXPOSE 8080
 
