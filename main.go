@@ -57,6 +57,9 @@ func main() {
 		log.Fatal(err)
 	}
 	defer client.Close()
+	
+	// 1. SERVE STATIC FILES (New Line)
+	http.Handle("/", http.FileServer(http.Dir(".")))
 
 	http.HandleFunc("/chat", func(w http.ResponseWriter, r *http.Request) {
 		var req ChatRequest
